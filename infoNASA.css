@@ -1,0 +1,145 @@
+
+/* BODY */
+body {
+    margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #020617;
+  color: #e6faff;
+  line-height: 1.6;
+}
+
+/* HERO SECTION */
+.nasa-hero {
+  text-align: center;
+  padding: 70px 20px;
+  background: linear-gradient(180deg, #020617, #000);
+  border-bottom: 1px solid rgba(108, 243, 255, 0.2);
+}
+
+.nasa-hero h1 {
+  font-size: 3rem;
+  color: #6cf3ff;
+  margin-bottom: 10px;
+}
+
+.nasa-hero p {
+  color: #9aefff;
+  font-size: 1rem;
+}
+
+/* COMMON SECTION */
+.nasa-section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.nasa-section h2 {
+  color: #6cf3ff;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* INFO CARD */
+.info-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(108, 243, 255, 0.3);
+}
+
+.info-card h3 {
+  color: #7df9ff;
+  margin-bottom: 8px;
+}
+
+.info-card p {
+  font-size: 0.95rem;
+}
+
+/* TIMELINE */
+.timeline {
+  list-style: none;
+}
+
+.timeline li {
+  padding-left: 20px;
+  margin-bottom: 15px;
+  border-left: 3px solid #6cf3ff;
+}
+
+.timeline span {
+  color: #7df9ff;
+  font-weight: bold;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+/* IMAGE GRID */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.image-grid img {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(108, 243, 255, 0.3);
+}
+
+/* LIST */
+.nasa-section ul {
+  margin-left: 20px;
+}
+
+.nasa-section ul li {
+  margin-bottom: 10px;
+}
+
+/* NOTE */
+.note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+.nasa-footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid rgba(108, 243, 255, 0.2);
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nasa-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .nasa-section {
+    padding: 35px 15px;
+  }
+}
+
+/* UTILITY HELPERS - use these to quickly center text/elements */
+.text-center { text-align: center; }
+
+/* Center a block element horizontally (requires a width or max-width) */
+.center-block { margin-left: auto; margin-right: auto; }
+
+/* Center children both horizontally and vertically */
+.center-flex { display: flex; justify-content: center; align-items: center; }
+
+/* Stack column and center inline content vertically/horizontally */
+.center-flex-col { display: flex; flex-direction: column; justify-content: center; align-items: center; }

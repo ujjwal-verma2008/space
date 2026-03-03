@@ -1,0 +1,112 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle, #050816, #000);
+    color: #fff;
+    overflow: hidden;
+    text-align: center;
+}
+
+.title {
+    margin-top: 20px;
+    font-size: 3rem;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    opacity: 0.7;
+    margin-bottom: 10px;
+}
+
+.universe {
+    position: relative;
+    width: 600px;
+    height: 600px;
+    margin: 40px auto;
+}
+
+/* Sun */
+.sun {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #fff700, #ff8c00);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 50px #ffae00;
+    cursor: pointer;
+}
+
+/* Orbits */
+.orbit {
+    position: absolute;
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin linear infinite;
+}
+
+.o1 { width: 180px; height: 180px; animation-duration: 6s; }
+.o2 { width: 240px; height: 240px; animation-duration: 9s; }
+.o3 { width: 300px; height: 300px; animation-duration: 12s; }
+.o4 { width: 360px; height: 360px; animation-duration: 16s; }
+.o5 { width: 450px; height: 450px; animation-duration: 22s; }
+.o6 { width: 520px; height: 520px; animation-duration: 28s; }
+
+@keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Planets */
+.planet {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.mercury { width: 10px; height: 10px; background: #aaa; }
+.venus { width: 14px; height: 14px; background: #e0b05c; }
+.earth { width: 16px; height: 16px; background: #2a9df4; }
+.mars { width: 14px; height: 14px; background: #c1440e; }
+.jupiter { width: 26px; height: 26px; background: #d9b38c; }
+.saturn { width: 24px; height: 24px; background: #f4e4b2; }
+
+/* Hologram Info */
+.info {
+    position: fixed;
+    bottom: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 360px;
+    background: rgba(0,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0,255,255,0.4);
+    padding: 25px;
+    border-radius: 18px;
+    transition: 0.5s;
+}
+
+.info.active {
+    bottom: 40px;
+}
+
+.info h2 {
+    color: #00f6ff;
+}
+
+.info button {
+    margin-top: 15px;
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #00f6ff;
+    cursor: pointer;
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cosmic Objects Explorer</title>
+    <link rel="stylesheet" href="cosmicOBJECT.css">
+</head>
+<body>
+
+<header>
+    <h1>🌌 Cosmic Objects Explorer</h1>
+    <p>Explore the building blocks of the universe</p>
+</header>
+
+<section class="space">
+    <div class="object galaxy" data-type="galaxy">Galaxy</div>
+    <div class="object blackhole" data-type="blackhole">Black Hole</div>
+    <div class="object nebula" data-type="nebula">Nebula</div>
+    <div class="object star" data-type="star">Star</div>
+    <div class="object planet" data-type="planet">Planet</div>
+</section>
+
+<!-- Information Panel -->
+<div class="panel" id="panel">
+    <button class="close">✖</button>
+    <h2 id="title"></h2>
+    <p id="intro"></p>
+
+    <div class="info-block">
+        <h3>📌 Key Facts</h3>
+        <ul id="facts"></ul>
+    </div>
+
+    <div class="info-block">
+        <h3>🧠 Scientific Insight</h3>
+        <p id="science"></p>
+    </div>
+
+    <div class="info-block">
+        <h3>🕰️ Historical Importance</h3>
+        <p id="history"></p>
+    </div>
+</div>
+
+<script src="cosmicOBJECT.js"></script>
+</body>
+</html>

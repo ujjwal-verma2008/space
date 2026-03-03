@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Universe Information Center</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="universe.css">
+</head>
+<body>
+
+<header class="universe-hero">
+  <h1>Universe Information Center</h1>
+  <p>Explore the fundamental structures and mysteries of the cosmos</p>
+</header>
+
+<section class="universe-grid">
+
+  <div class="universe-item" onclick="openUniverse('Galaxies','Massive systems of stars, gas, dust, and dark matter bound together by gravity.')">
+    <span>🌌</span>
+    <h3>Galaxies</h3>
+    <p>Galaxies are massive systems containing billions of stars, planets, gas, dust, and dark matter held together by gravity. They come in different shapes such as spiral, elliptical, and irregular. Galaxies form, evolve, and interact over billions of years, shaping the large-scale structure of the universe.</p>
+  </div>
+
+  <div class="universe-item" onclick="openUniverse('Black Holes','Regions of spacetime where gravity is so strong that nothing, not even light, can escape.')">
+    <span>🕳</span>
+    <h3>Black Holes</h3>
+    <p>A black hole is an extremely dense region of space where gravity is so strong that nothing—not even light—can escape from it. It forms when a massive star collapses and strongly affects nearby matter, space, and time.</p>
+  </div>
+
+  <div class="universe-item" onclick="openUniverse('Nebulae','Vast clouds of gas and dust where stars are born or remnants of dead stars.')">
+    <span>☁️</span>
+    <h3>Nebulae</h3>
+    <p>Nebulae are vast clouds of gas and dust in space where stars are born, evolve, or die. They glow or reflect light and play a key role in the life cycle of stars and the structure of galaxies.
+</p>
+  </div>
+
+  <div class="universe-item" onclick="openUniverse('Stars','Massive glowing spheres of plasma producing energy through nuclear fusion.')">
+    <span>⭐</span>
+    <h3>Stars</h3>
+    <p>Stars are massive, glowing balls of hot gas—mainly hydrogen and helium—that produce energy through nuclear fusion. They form in nebulae, shine for millions or billions of years, and are the fundamental building blocks of galaxies.</p>
+  </div>
+
+  <div class="universe-item" onclick="openUniverse('Planets','Celestial bodies orbiting stars, classified as rocky, gaseous, or icy worlds.')">
+    <span>🪐</span>
+    <h3>Planets</h3>
+    <p>Planets are celestial bodies that orbit stars, do not produce their own light, and are large enough to be nearly round. They form from disks of gas and dust around young stars and can be rocky, gaseous, or icy in nature.</p>
+  </div>
+
+  <div class="universe-item" onclick="openUniverse('Dark Matter','Invisible matter that does not emit light but influences the structure of the universe.')">
+    <span>🌑</span>
+    <h3>Dark Matter</h3>
+    <p>Dark matter is an invisible form of matter that does not emit, absorb, or reflect light, but exerts gravitational effects on galaxies and the universe. It helps hold galaxies together and makes up most of the universe’s total matter.</p>
+  </div>
+  <!-- SUPERNOVAE -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Supernovae',
+     'Powerful stellar explosions that occur at the end of a star’s life cycle, dispersing heavy elements into space.'
+     )">
+  <span>💥</span>
+  <h3>Supernovae</h3>
+  <p>Supernovae are powerful explosions that occur when massive stars die or when white dwarfs collapse. They briefly outshine entire galaxies and spread heavy elements into space, helping form new stars and planets.</p>
+</div>
+
+<!-- NEUTRON STARS -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Neutron Stars',
+     'Extremely dense remnants of massive stars, composed almost entirely of neutrons.'
+     )">
+  <span>⚛️</span>
+  <h3>Neutron Stars</h3>
+  <p>Neutron stars are extremely dense remnants of massive stars that form after a supernova explosion. Composed mostly of neutrons, they pack more mass than the Sun into a city-sized sphere and have incredibly strong gravity and magnetic fields.</p>
+</div>
+
+<!-- QUASARS -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Quasars',
+     'Highly luminous objects powered by supermassive black holes at the centers of distant galaxies.'
+     )">
+  <span>✨</span>
+  <h3>Quasars</h3>
+  <p>Quasars are extremely bright and distant objects powered by supermassive black holes at the centers of galaxies. They release enormous energy as matter falls into the black hole, making them some of the most luminous objects in the universe.</p>
+</div>
+
+<!-- COSMIC MICROWAVE BACKGROUND -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Cosmic Microwave Background',
+     'Radiation left over from the Big Bang, providing evidence of the early universe.'
+     )">
+  <span>📡</span>
+  <h3>CMB Radiation</h3>
+  <p>Cosmic Microwave Background (CMB) radiation** is faint microwave radiation filling the universe, left over from the Big Bang. It represents the oldest light in the universe and provides strong evidence about its origin, age, and early evolution.
+</p>
+</div>
+
+<!-- DARK ENERGY -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Dark Energy',
+     'A mysterious force responsible for the accelerating expansion of the universe.'
+     )">
+  <span>🌠</span>
+  <h3>Dark Energy</h3>
+  <p>Dark energy is a mysterious form of energy that fills space and causes the universe’s expansion to accelerate. It makes up most of the universe’s total energy and influences the large-scale fate of the cosmos.
+</p>
+</div>
+
+<!-- ASTEROIDS -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Asteroids',
+     'Rocky remnants from the early solar system, mostly found between Mars and Jupiter.'
+     )">
+  <span>🪨</span>
+  <h3>Asteroids</h3>
+  <p>**Asteroids** are small rocky objects that orbit the Sun, mostly found between Mars and Jupiter in the asteroid belt. They are leftover material from the early solar system and vary in size, shape, and composition.
+</p>
+</div>
+
+<!-- COMETS -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Comets',
+     'Icy bodies that release gas and dust when approaching the Sun, forming glowing tails.'
+     )">
+  <span>☄️</span>
+  <h3>Comets</h3>
+  <p>Comets are icy celestial bodies that orbit the Sun in elongated paths. When they approach the Sun, heat causes them to release gas and dust, forming a glowing coma and tail that always points away from the Sun.</p>
+</div>
+
+<!-- GRAVITATIONAL WAVES -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Gravitational Waves',
+     'Ripples in spacetime caused by massive cosmic events like black hole mergers.'
+     )">
+  <span>〰️</span>
+  <h3>Gravitational Waves</h3>
+  <p>Gravitational waves are ripples in spacetime caused by massive accelerating objects, such as merging black holes or neutron stars. Predicted by Einstein, they were first directly detected in 2015, opening a new way to study the universe.</p>
+</div>
+
+<!-- MULTIVERSE THEORY -->
+<div class="universe-item"
+     onclick="openUniverse(
+     'Multiverse Theory',
+     'A theoretical idea suggesting the existence of multiple universes beyond our own.'
+     )">
+  <span>🌀</span>
+  <h3>Multiverse</h3>
+  <p>The multiverse is a hypothetical concept suggesting that our universe is just one of many universes, each potentially having different physical laws, constants, and properties. It is a topic in cosmology and theoretical physics, exploring the possibility of multiple, parallel, or alternate universes beyond our own.</p>
+</div>
+
+</section>
+
+<!-- POPUP -->
+<div class="universe-popup" id="popup">
+  <div class="popup-box">
+    <span class="close" onclick="closeUniverse()">✕</span>
+    <h2 id="uTitle"></h2>
+    <p id="uDesc"></p>
+  </div>
+</div>
+
+<script src="universe.js"></script>
+</body>
+</html>

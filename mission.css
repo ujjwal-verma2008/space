@@ -1,0 +1,95 @@
+/* ===== GLOBAL STYLES ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #0a0f2c, #000);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* ===== TITLE ===== */
+h1 {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 2.5rem;
+  color: #66f2ff;
+  text-shadow: 0 0 20px #66f2ff;
+}
+
+/* ===== GRID LAYOUT ===== */
+.agency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+/* ===== AGENCY CARD ===== */
+.agency-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 25px;
+  border: 1px solid rgba(102, 242, 255, 0.25);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow Effect */
+.agency-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(102, 242, 255, 0.25), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.agency-card:hover::before {
+  opacity: 1;
+}
+
+/* Hover Motion */
+.agency-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 0 40px rgba(102, 242, 255, 0.5);
+}
+
+/* ===== TEXT ===== */
+.agency-card h2 {
+  color: #7df9ff;
+  margin-bottom: 10px;
+  font-size: 1.4rem;
+}
+
+.agency-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.agency-card span {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #c3eaff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .agency-grid {
+    padding: 20px;
+    gap: 20px;
+  }
+}

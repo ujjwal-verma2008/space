@@ -1,0 +1,103 @@
+/* ==========================
+   USER FORM - SPACE THEME
+========================== */
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #020024, #000);
+  color: #e6faff;
+}
+
+.user-form-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 30px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  border: 1px solid rgba(108, 243, 255, 0.2);
+  box-shadow: 0 0 40px rgba(108, 243, 255, 0.15);
+}
+
+.form-container h2 {
+  text-align: center;
+  color: #6cf3ff;
+  margin-bottom: 10px;
+}
+
+.form-container p {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 30px;
+}
+
+/* Input */
+.input-group {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(108, 243, 255, 0.4);
+  color: #e6faff;
+  font-size: 1rem;
+  outline: none;
+}
+
+.input-group label {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #9aefff;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+  top: -8px;
+  font-size: 0.75rem;
+  color: #6cf3ff;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #6cf3ff, #7f5cff);
+  color: #000;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(108, 243, 255, 0.6);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 30px 20px;
+  }
+}

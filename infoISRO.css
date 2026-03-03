@@ -1,0 +1,91 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #020617, #000);
+  color: #e6faff;
+}
+
+.isro-hero {
+  text-align: center;
+  padding: 70px 20px;
+  background: linear-gradient(180deg, #020617, #000);
+  border-bottom: 1px solid rgba(108,243,255,0.2);
+}
+
+.isro-hero h1 {
+  font-size: 3rem;
+  color: #6cf3ff;
+}
+
+.isro-hero p {
+  color: #9aefff;
+  letter-spacing: 1px;
+}
+
+.isro-section {
+  padding: 50px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.isro-section h2 {
+  color: #6cf3ff;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(108,243,255,0.25);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(108,243,255,0.15);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+}
+
+.timeline li {
+  margin-bottom: 15px;
+  padding-left: 15px;
+  border-left: 3px solid #6cf3ff;
+}
+
+.timeline span {
+  color: #7df9ff;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.image-grid img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(108,243,255,0.3);
+}
+
+.note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+.isro-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}

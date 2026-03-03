@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Space Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cyan:#00eaff;
+  --purple:#7b7dff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#03040f;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* STARFIELD CANVAS */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* LAYOUT */
+.app{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(12px);
+  border-right:1px solid rgba(255,255,255,.1);
+  padding:30px 20px;
+}
+.sidebar h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:1.2rem;
+  color:var(--cyan);
+  margin-bottom:40px;
+}
+.nav a{
+  display:block;
+  color:#fff;
+  opacity:.7;
+  text-decoration:none;
+  margin-bottom:18px;
+  transition:.3s;
+}
+.nav a:hover{opacity:1;color:var(--cyan)}
+
+/* MAIN */
+main{
+    
+  padding:50px;
+}
+
+/* HERO */
+.hero{
+  margin-bottom:80px;
+}
+.hero h2{
+  font-family:'Orbitron',sans-serif;
+  font-size:3rem;
+}
+.hero p{
+  margin-top:15px;
+  opacity:.8;
+  max-width:600px;
+}
+
+/* GALAXY BELT */
+.belt{
+  margin:80px 0;
+}
+.belt h3{
+  font-family:'Orbitron',sans-serif;
+  margin-bottom:20px;
+  color:var(--cyan);
+}
+.galaxies{
+  display:flex;
+  gap:30px;
+  overflow-x:auto;
+  padding-bottom:20px;
+}
+.galaxies::-webkit-scrollbar{height:6px}
+.galaxies::-webkit-scrollbar-thumb{
+  background:var(--cyan);
+  border-radius:10px;
+}
+
+.galaxy{
+  min-width:260px;
+  height:160px;
+  background:linear-gradient(135deg,rgba(0,234,255,.15),rgba(123,125,255,.1));
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:14px;
+  padding:20px;
+  position:relative;
+  transition:.4s;
+}
+.galaxy:hover{
+  transform:translateY(-8px) scale(1.03);
+  box-shadow:0 0 25px rgba(0,234,255,.5);
+}
+.galaxy::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:14px;
+  border:1px solid rgba(0,234,255,.5);
+  opacity:.3;
+}
+
+/* HOLOGRAM PANELS */
+.panels{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+.panel{
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(14px);
+  padding:25px;
+  border-left:4px solid var(--purple);
+  transition:.4s;
+}
+.panel:hover{
+  background:rgba(123,125,255,.18);
+  transform:translateY(-6px);
+}
+.panel h4{
+  color:var(--cyan);
+  margin-bottom:10px;
+}
+
+
+/* FOOTER */
+footer{
+  margin-top:100px;
+  text-align:center;
+  opacity:.5;
+  font-size:.9rem;
+}
+
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  .sidebar{display:none}
+  main{padding:30px}
+  .hero h2{font-size:2.2rem}
+}
+/* ===== PRIVATE SPACE COMPANIES SECTION ===== */
+
+.private-space{
+  padding:90px 20px;
+  background:radial-gradient(circle at top, #0b1535, #000);
+  color:#eaf1ff;
+}
+
+.section-header{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-header h2{
+  font-size:2.6rem;
+  color:#5aaaff;
+}
+
+.section-header p{
+  margin-top:10px;
+  color:#b9d9ff;
+  font-size:1.05rem;
+}
+
+/* ORBIT LAYOUT */
+.orbit-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+  gap:30px;
+}
+
+/* ORBIT CARD */
+.orbit-card{
+  position:relative;
+  padding:26px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(90,170,255,.35);
+  backdrop-filter:blur(8px);
+  transition:.4s;
+  overflow:hidden;
+}
+
+/* Glow ring */
+.orbit-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:20px;
+  background:linear-gradient(120deg, transparent, #5aaaff, transparent);
+  opacity:.15;
+}
+
+/* Hover animation */
+.orbit-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 0 35px rgba(90,170,255,.35);
+}
+
+.orbit-card h3{
+  color:#5aaaff;
+  font-size:1.4rem;
+  margin-bottom:6px;
+}
+
+.tag{
+  font-size:.85rem;
+  color:#9fd0ff;
+  margin-bottom:10px;
+}
+
+.desc{
+  font-size:.95rem;
+  opacity:.9;
+  margin-bottom:12px;
+}
+
+/* LIST */
+.orbit-card ul{
+  list-style:none;
+  font-size:.9rem;
+}
+
+.orbit-card ul li{
+  margin-bottom:6px;
+  padding-left:10px;
+  border-left:2px solid rgba(90,170,255,.6);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .section-header h2{
+    font-size:2.1rem;
+  }
+}
+/* =====================
+   FOUNDER SECTION
+===================== */
+.founder-section {
+  background: rgba(0, 0, 20, 0.9);
+  padding: 60px 20px;
+  border-top: 2px solid rgba(108, 243, 255, 0.2);
+}
+
+.founder-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1100px;
+  margin: auto;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* Photo */
+.founder-photo {
+  flex: 1 1 250px;
+  display: flex;
+  justify-content: center;
+}
+
+.founder-photo img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #6cf3ff;
+  box-shadow: 0 0 25px rgba(108, 243, 255, 0.6),
+              0 0 50px rgba(108, 243, 255, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.founder-photo img:hover {
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 0 0 35px rgba(108, 243, 255, 0.8),
+              0 0 70px rgba(108, 243, 255, 0.4);
+}
+
+/* Info */
+.founder-info {
+  flex: 2 1 400px;
+  color: #c3f4ff;
+}
+
+.founder-info h2 {
+  font-size: 1.8rem;
+  color: #6cf3ff;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(108, 243, 255, 0.6);
+}
+
+.founder-info h3 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: #7df9ff;
+}
+
+.founder-info p {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .founder-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .founder-info h2 {
+    font-size: 1.6rem;
+  }
+
+  .founder-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .founder-photo img {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    
+    <h1>SPACE COMMAND FROM HUB CENTER</h1>
+    <div class="nav">
+      <br>
+      <a href="universe.html">Universe</a>
+      <br>
+      <a href="galaxies.html">Galaxies</a>
+      <br>
+      <a href="missions.html">Missions</a>
+      <br>
+      <a href="agencies.html">Agencies</a>
+      <!--
+      <br>
+      <a href="spacegame.html">Space Game</a>-->
+      <br>
+      <a href="pastEVENT.html">Past Events in Universe</a>
+      <br>
+      <a href="cosmicOBJECT.html">Interactive Cosmic Objects</a>
+      <br>
+      <a href="solarSYSTEM.html">Solar System</a>
+      <br>
+      <a href="livingsolarSYSTEM.html">Moving Living Orbits</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main>
+    <section class="hero">
+    <h2>Explore the Universe</h2>
+    <p>A real-time inspired space dashboard visualizing galaxies, cosmic phenomena, and global space missions.</p>
+    </section>
+
+    <!-- GALAXY BELT -->
+    <section class="belt">
+      <h3>Cosmic Structures</h3>
+      <div class="galaxies">
+        <div class="galaxy">🌌 Galaxies<br><small>A galaxy is a vast system of billions of stars, gas, dust, and dark matter held together by gravity.</small></div>
+        <div class="galaxy">🕳 Black Holes<br><small>A black hole is a region in space where gravity is so strong that nothing, not even light, can escape.</small></div>
+        <div class="galaxy">🪐 Exoplanets<br><small>Worlds beyond solar systems and Exoplanets are planets that orbit stars outside our solar system.</small></div>
+        <div class="galaxy">☄ Nebulae<br><small>Nebulae are vast clouds of gas and dust in space where stars are born, evolve, or leave remnants behind.</small></div>
+      </div>
+    </section>
+
+    <!-- MISSIONS -->
+    <section class="panels">
+  <!-- INDIA -->
+   <div class="panel">
+    <a href="infoISRO.html"><h4>🇮🇳 India — ISRO</h4></a>
+    <p>
+      Launch Vehicles: PSLV, Gaganyaan<br>
+      Missions: Chandrayaan, Mangalyaan<br>
+      Focus: Cost-effective space exploration & satellites
+    </p>
+  </div>
+
+  <!-- USA -->
+  <div class="panel">
+    <a href="infoNASA.html"><h4>🇺🇸 United States — NASA</h4></a>
+    <p>
+      Missions: Apollo, Artemis, Mars Rovers<br>
+      Focus: Deep-space exploration & human spaceflight
+    </p>
+  </div>
+
+  <!-- CHINA -->
+  <div class="panel">
+    <a href="infoCNSA.html"><h4>🇨🇳 China — CNSA</h4></a>
+    <p>
+      Missions: Tiangong, Chang’e Moon Program<br>
+      Focus: Space stations & lunar exploration
+    </p>
+  </div>
+
+  <!-- RUSSIA -->
+  <div class="panel">
+    <a href="infoROSCOSMOS.html"><h4>🇷🇺 Russia — Roscosmos</h4></a>
+    <p>
+      Missions: Mir, Soyuz, ISS partnership<br>
+      Focus: Long-duration human spaceflight
+    </p>
+  </div>
+
+  <!-- EUROPE -->
+  <div class="panel">
+    <a href="infoESA.html"><h4>🇪🇺 Europe — ESA</h4></a>
+    <p>
+      Missions: Gaia, Rosetta, Copernicus<br>
+      Focus: Space science & Earth observation
+    </p>
+  </div>
+
+  <!-- JAPAN -->
+  <div class="panel">
+    <a href="infoJAXA.html"><h4>🇯🇵 Japan — JAXA</h4></a>
+    <p>
+      Missions: Hayabusa, SLIM Moon Lander<br>
+      Focus: Asteroid sampling & space robotics
+    </p>
+  </div>
+
+  <!-- FRANCE -->
+  <div class="panel">
+    <a href="infoCNES.html"><h4>🇫🇷 France — CNES</h4></a>
+    <p>
+      Missions: Ariane launch systems<br>
+      Focus: Launch technology & Earth observation
+    </p>
+  </div>
+
+  <!-- UK -->
+  <div class="panel">
+    <a href="infoUKSA.html"><h4>🇬🇧 United Kingdom — UKSA</h4></a>
+    <p>
+      Missions: Satellite navigation & science missions<br>
+      Focus: Space technology & innovation
+    </p>
+  </div>
+
+  <!-- ISRAEL -->
+  <div class="panel">
+    <a href="infoISA.html"><h4>🇮🇱 Israel — ISA</h4></a>
+    <p>
+      Missions: Beresheet Moon Mission<br>
+      Focus: Miniaturized satellite technology
+    </p>
+  </div>
+
+  <!-- UAE -->
+  <div class="panel">
+    <a href="infoMBRSC.html"><h4>🇦🇪 UAE — MBRSC</h4></a>
+    <p>
+      Missions: Hope Mars Mission<br>
+      Focus: Planetary science & space education
+    </p>
+  </div>
+
+  <!-- SOUTH KOREA -->
+  <div class="panel">
+    <a href="infoKARI.html"><h4>🇰🇷 South Korea — KARI</h4></a>
+    <p>
+      Missions: Nuri Launch Vehicle<br>
+      Focus: Independent launch capability
+    </p>
+  </div>
+
+  <!-- BRAZIL -->
+  <div class="panel">
+    <a href="infoAEB.html"><h4>🇧🇷 Brazil — AEB</h4></a>
+    <p>
+      Missions: Satellite development programs<br>
+      Focus: Earth observation & research
+    </p>
+  </div>
+
+</section>
+<br>
+<br>
+  <section class="private-space">
+
+  <div class="section-header">
+    <h2>🚀 Private Space Companies</h2>
+    <p>Innovators reshaping humanity’s future beyond Earth</p>
+  </div>
+
+  <div class="orbit-container">
+
+    <!-- SpaceX -->
+    <div class="orbit-card">
+      <h3>Space X</h3>
+      <p class="tag">USA</p>
+      <p class="desc">
+        Pioneer of reusable rockets and commercial human spaceflight.
+      </p>
+      <ul>
+        <li>Founded: 2002</li>
+        <li>Founder: Elon Musk</li>
+        <li>Missions: Falcon 9, Starship, Starlink</li>
+      </ul>
+    </div>
+
+    <!-- Blue Origin -->
+    <div class="orbit-card">
+      <h3>Blue Origin</h3>
+      <p class="tag">USA</p>
+      <p class="desc">
+        Focused on reusable rockets and long-term space infrastructure.
+      </p>
+      <ul>
+        <li>Founded: 2000</li>
+        <li>Founder: Jeff Bezos</li>
+        <li>Missions: New Shepard, New Glenn</li>
+      </ul>
+    </div>
+
+    <!-- Rocket Lab -->
+    <div class="orbit-card">
+      <h3>Rocket Lab</h3>
+      <p class="tag">USA / New Zealand</p>
+      <p class="desc">
+        Specializes in small satellite launches and rapid deployment.
+      </p>
+      <ul>
+        <li>Founded: 2006</li>
+        <li>Rocket: Electron</li>
+        <li>Focus: SmallSat launches</li>
+      </ul>
+    </div>
+
+    <!-- Virgin Galactic -->
+    <div class="orbit-card">
+      <h3>Virgin Galactic</h3>
+      <p class="tag">USA</p>
+      <p class="desc">
+        Commercial space tourism and suborbital human flights.
+      </p>
+      <ul>
+        <li>Founded: 2004</li>
+        <li>Founder: Richard Branson</li>
+        <li>Program: Space Tourism</li>
+      </ul>
+    </div>
+
+    <!-- Relativity Space -->
+    <div class="orbit-card">
+      <h3>Relativity Space</h3>
+      <p class="tag">USA</p>
+      <p class="desc">
+        Developing 3D-printed rockets for rapid space manufacturing.
+      </p>
+      <ul>
+        <li>Founded: 2015</li>
+        <li>Rocket: Terran R</li>
+        <li>Innovation: 3D printing</li>
+      </ul>
+    </div>
+
+    <!-- Axiom Space -->
+<div class="orbit-card">
+  <h3>Axiom Space</h3>
+  <p class="tag">USA</p>
+  <p class="desc">
+    Building the world’s first commercial space station and private astronaut missions.
+  </p>
+  <ul>
+    <li>Founded: 2016</li>
+    <li>Focus: Commercial Space Stations</li>
+    <li>Missions: Ax-1, Ax-2 (ISS)</li>
+  </ul>
+</div>
+
+<!-- Sierra Space -->
+<div class="orbit-card">
+  <h3>Sierra Space</h3>
+  <p class="tag">USA</p>
+  <p class="desc">
+    Developing reusable spaceplanes and commercial space infrastructure.
+  </p>
+  <ul>
+    <li>Founded: 2021</li>
+    <li>Spacecraft: Dream Chaser</li>
+    <li>Focus: Cargo & Human Spaceflight</li>
+  </ul>
+</div>
+
+<!-- Firefly Aerospace -->
+<div class="orbit-card">
+  <h3>Firefly Aerospace</h3>
+  <p class="tag">USA</p>
+  <p class="desc">
+    Focused on affordable launches and deep-space missions for small payloads.
+  </p>
+  <ul>
+    <li>Founded: 2017</li>
+    <li>Rocket: Alpha</li>
+    <li>Mission: Lunar & SmallSat Launches</li>
+  </ul>
+</div>
+<!-- Skyroot Aerospace -->
+<div class="orbit-card">
+      <h3>Skyroot Aerospace</h3>
+      <p class="tag">Hyderabad, India</p>
+      <p class="desc">
+        India’s first private company to launch a sub-orbital rocket, focused on
+        affordable small satellite launches.
+      </p>
+      <ul>
+        <li>Founded: 2018</li>
+        <li>Rocket: Vikram-S, Vikram-1</li>
+        <li>Milestone: First private Indian rocket launch (2022)</li>
+      </ul>
+    </div>
+
+     <!-- Agnikul Cosmos -->
+    <div class="orbit-card">
+      <h3>Agnikul Cosmos</h3>
+      <p class="tag">Chennai, India</p>
+      <p class="desc">
+        Developing semi-cryogenic launch vehicles with 3D-printed engines for
+        small satellite missions.
+      </p>
+      <ul>
+        <li>Founded: 2017</li>
+        <li>Rocket: Agnibaan SOrTeD</li>
+        <li>Launch Site: Sriharikota</li>
+      </ul>
+    </div>
+
+    <!-- Pixxel -->
+    <div class="orbit-card">
+      <h3>Pixxel</h3>
+      <p class="tag">Bengaluru, India</p>
+      <p class="desc">
+        Building a constellation of hyperspectral Earth-imaging satellites for
+        climate and environmental monitoring.
+      </p>
+      <ul>
+        <li>Founded: 2019</li>
+        <li>Focus: Hyperspectral Imaging</li>
+        <li>Clients: Agriculture, Climate Science</li>
+      </ul>
+    </div>
+
+    <!-- Bellatrix Aerospace -->
+    <div class="orbit-card">
+      <h3>Bellatrix Aerospace</h3>
+      <p class="tag">Bengaluru, India</p>
+      <p class="desc">
+        Developing advanced in-space propulsion systems for satellites and
+        deep-space missions.
+      </p>
+      <ul>
+        <li>Founded: 2015</li>
+        <li>Technology: Electric & Green Propulsion</li>
+        <li>Focus: Satellite Mobility</li>
+      </ul>
+    </div>
+
+    <!-- Dhruva Space -->
+    <div class="orbit-card">
+      <h3>Dhruva Space</h3>
+      <p class="tag">Hyderabad, India</p>
+      <p class="desc">
+        Specializes in end-to-end satellite platforms, launch integration, and
+        space-grade electronics.
+      </p>
+      <ul>
+        <li>Founded: 2012</li>
+        <li>Focus: Satellite Platforms</li>
+        <li>Services: Launch & Space Systems</li>
+      </ul>
+    </div>
+
+  </div>
+
+</section>
+
+  <section class="founder-section">
+  <div class="founder-container">
+
+    <!-- Founder Photo -->
+    <div class="founder-photo">
+      <img src="WhatsApp Image 2026-02-27 at 11.18.49.jpeg" alt="Founder Photo">
+    </div>
+
+    <!-- Founder Info -->
+    <div class="founder-info">
+      <h2>👨‍🚀 Meet the Founder</h2>
+      <h3>Ujjwal Verma</h3>
+      <p>
+        Hello! My name is Ujjwal Verma, and I am the creator of this space hub-inspired educational website.
+I completed my 10th standard from Holy Point Academy and my 12th standard from Gyan Sthali Academy, where I built a strong foundation in science and curiosity for the universe.
+
+Currently, I am pursuing B.Tech in Biotechnology at NIMS University, where I am continuously learning, experimenting, and growing in the fields of science, technology, and innovation. Along with my academic journey, I have a deep interest in space, astronomy, and futuristic web design, which inspired me to create this platform.
+
+This website is my effort to combine education, creativity, and technology to make learning about space and the universe more engaging and accessible for everyone.
+
+📧 Contact Email:
+If you would like to connect, collaborate, or share ideas, feel free to reach out to me at
+verma2007ujjwal@gmail.com
+      </p>
+    </div>
+
+  </div>
+</section>
+
+    <footer>
+      The universe is not just something to look at — it is something to understand, and your journey starts here.
+    </footer>
+  </main>
+</div>
+
+<script>
+/* STARFIELD */
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let w,h,stars=[];
+function resize(){
+  w=canvas.width=window.innerWidth;
+  h=canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+for(let i=0;i<120;i++){
+  stars.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*1.5,
+    v:Math.random()*0.3+0.1
+  });
+}
+function animate(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    s.y+=s.v;
+    if(s.y>h)s.y=0;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

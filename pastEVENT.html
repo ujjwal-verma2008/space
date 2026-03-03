@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cosmic Timeline</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #0b0d17, #000);
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        text-align: center;
+        padding: 40px 20px;
+        font-size: 2.8rem;
+        letter-spacing: 2px;
+    }
+
+    .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: auto;
+        padding: 20px 0;
+    }
+
+    .timeline::after {
+        content: '';
+        position: absolute;
+        width: 4px;
+        background: linear-gradient(#00f6ff, #6f00ff);
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        margin-left: -2px;
+        box-shadow: 0 0 20px #00f6ff;
+    }
+
+    .event {
+        padding: 20px 40px;
+        position: relative;
+        width: 50%;
+        box-sizing: border-box;
+        transition: transform 0.3s ease;
+    }
+
+    .event:hover {
+        transform: scale(1.05);
+    }
+
+    .event::after {
+        content: '';
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #00f6ff;
+        border-radius: 50%;
+        top: 30px;
+        z-index: 1;
+        box-shadow: 0 0 15px #00f6ff;
+    }
+
+    .left {
+        left: 0;
+        text-align: right;
+    }
+
+    .right {
+        left: 50%;
+        text-align: left;
+    }
+
+    .left::after {
+        right: -9px;
+    }
+
+    .right::after {
+        left: -9px;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 20px;
+        border-radius: 14px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 25px rgba(0, 246, 255, 0.15);
+    }
+
+    .year {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    .title {
+        font-size: 1.3rem;
+        margin: 6px 0;
+        color: #00f6ff;
+    }
+
+    .desc {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+        .timeline::after {
+            left: 30px;
+        }
+        .event {
+            width: 100%;
+            padding-left: 80px;
+            padding-right: 25px;
+            text-align: left;
+        }
+        .event::after {
+            left: 21px;
+        }
+        .right {
+            left: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>🌌 Cosmic Timeline of the Universe</h1>
+
+<div class="timeline">
+
+    <div class="event left">
+        <div class="card">
+            <div class="year">13.8 Billion Years Ago</div>
+            <div class="title">The Big Bang</div>
+            <div class="desc">
+                Space, time, matter, and energy came into existence from an extremely hot and dense point.
+            </div>
+        </div>
+    </div>
+
+    <div class="event right">
+        <div class="card">
+            <div class="year">380,000 Years After</div>
+            <div class="title">First Light</div>
+            <div class="desc">
+                Atoms formed, and light could finally travel freely through the universe.
+            </div>
+        </div>
+    </div>
+
+    <div class="event left">
+        <div class="card">
+            <div class="year">200 Million Years After</div>
+            <div class="title">First Stars</div>
+            <div class="desc">
+                Gravity formed the first stars, igniting nuclear fusion and lighting the cosmos.
+            </div>
+        </div>
+    </div>
+
+    <div class="event right">
+        <div class="card">
+            <div class="year">1 Billion Years After</div>
+            <div class="title">First Galaxies</div>
+            <div class="desc">
+                Stars grouped together, forming massive galaxies and cosmic structures.
+            </div>
+        </div>
+    </div>
+
+    <div class="event left">
+        <div class="card">
+            <div class="year">4.6 Billion Years Ago</div>
+            <div class="title">Birth of the Solar System</div>
+            <div class="desc">
+                Our Sun and planets formed from a rotating cloud of gas and dust.
+            </div>
+        </div>
+    </div>
+
+    <div class="event right">
+        <div class="card">
+            <div class="year">4.54 Billion Years Ago</div>
+            <div class="title">Formation of Earth</div>
+            <div class="desc">
+                Earth formed, later developing oceans, atmosphere, and conditions for life.
+            </div>
+        </div>
+    </div>
+
+    <div class="event left">
+        <div class="card">
+            <div class="year">Present Day</div>
+            <div class="title">Human Exploration</div>
+            <div class="desc">
+                Humanity observes the universe, sends probes, and searches for cosmic answers.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
